@@ -1,0 +1,22 @@
+
+name: Windows Cloud PC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Informações do Windows
+        shell: pwsh
+        run: |
+          Write-Host "Windows iniciado!"
+          Write-Host "Computador: $env:COMPUTERNAME"
+
+          $ip = Invoke-RestMethod `
+            -Uri "https://api.ipify.org"
+
+          Write-Host "IP público: $ip"
+          
